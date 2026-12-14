@@ -1,0 +1,17 @@
+# Backups & runtime state
+*.bak
+tryon_usage.json
+tryon_usage*.tmp
+
+# Environment & secrets
+.env
+.env.*
+.dev.vars
+
+# Build / tooling / OS
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.DS_Store
+Thumbs.db
