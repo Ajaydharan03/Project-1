@@ -13,7 +13,7 @@ function buildCorsHeaders(request, env) {
 
   return {
     "Access-Control-Allow-Origin": allowOrigin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Device-Id",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
@@ -113,6 +113,19 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    if (pathname === "/api/tryon/usage" && request.method === "GET") {
+      return jsonResponse({ used: 0, limit: 3, remaining: 3 }, 200, corsHeaders);
+    }
+
+    if (pathname === "/api/tryon/reset" && request.method === "POST") {
+      return jsonResponse({ ok: true, used: 0, limit: 3, remaining: 3 }, 200, corsHeaders);
+    }
+
+    // Serve static frontend files via Workers Assets binding for non-API routes
+    if (!pathname.startsWith("/api/") && request.method !== "POST" && env?.ASSETS) {
+      return env.ASSETS.fetch(request);
     }
 
     if (request.method !== "POST") {
